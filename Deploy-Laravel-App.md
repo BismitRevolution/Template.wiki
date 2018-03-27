@@ -52,9 +52,8 @@ $app = require_once __DIR__.'/laravel/bootstrap/app.php';
 ###### 2. Connect to given FTP Account 
 ###### 3. Reupload edited `.env` using correct configurations 
 ###### 4. Edit `database.php` at `laravel/config.php` directory 
-> Change these configurations : 
+> Change these configurations (at 'mysql' setting) : 
 ```
-(at 'mysql')
 'charset' => 'utf8',
 'collation' => 'utf8_unicode_ci',
 ```
