@@ -98,3 +98,48 @@ php artisan down
 php artisan up 
 ```
 Your website is ready! 
+
+## File Upload
+###### 1. Edit `filesystem.php` at `laravel/config` directory 
+> Change these configurations (at 'local' setting) : 
+```
+'root' => storage_path('app'),'collation' => 'utf8_unicode_ci',
+```
+> Into these : 
+```
+'root' => public_path(),'collation' => 'utf8mb4_unicode_ci',
+```
+###### 2. Change your upload method at `controller` at file
+> Change these configurations (at 'media upload' method) : 
+```
+$path = $file->store(
+   '/public/'.$id
+);
+$image_path = 'storage/'.substr($path, 7);
+```
+> Into these : 
+```
+$path = $file->store(
+   '/public/'.$id
+);
+Storage::disk('local')->put('/public/'.$id, $file);
+// $image_path = 'storage/'.substr($path, 7);
+$image_path = $path;
+```
+###### 3. Change your public `app.php` at `bootstrap/` folder
+> Add these configurations (after '$app' declaration) : 
+```
+$app->bind('path.public', function() {
+   return __DIR__;
+});
+```
+###### 4. Change all of your view image url at `views`
+> Change these configurations (at 'url' method) : 
+```
+{{ url('storage/'.$photo->path) }}
+```
+> Into these : 
+```
+{{ url('public/'.$photo->path) }}
+```
+Your upload should be working now!
